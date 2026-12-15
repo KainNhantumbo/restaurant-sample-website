@@ -1,6 +1,43 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-mobile: 420px;
+  --breakpoint-mobile-x: 480px;
+
+  --font-sans: 'Raleway', sans-serif;
+  --font-sans-serif: 'Cinzel', 'Bitter', sans-serif;
+
+  --color-transparent: transparent;
+  --color-error: #fd384f;
+  --color-error-light: #fd384f;
+  --color-error-dark: #fd384f;
+  --color-font: #5f6368;
+  --color-font-light: #5f6368;
+  --color-font-dark: #c6c5cd;
+  --color-black: #101010;
+  --color-black-light: #101010;
+  --color-black-dark: #1b1e20;
+  --color-white: #fff;
+  --color-white-light: #fff;
+  --color-white-dark: #fcfcfc;
+  --color-primary_a: #e3c49a;
+  --color-primary_a-light: #e3c49a;
+  --color-primary_a-dark: #e3c49a;
+  --color-primary_b: #f7ab36;
+  --color-primary_b-light: #f7ab36;
+  --color-primary_b-dark: #f7ab36;
+  --color-primary_c: #274637;
+  --color-primary_c-light: #274637;
+  --color-primary_c-dark: #274637;
+  --color-background: #f6f9f7;
+  --color-background-light: #f6f9f7;
+  --color-background-dark: #1b1b1f;
+  --color-foreground: #ffffff;
+  --color-foreground-light: #ffffff;
+  --color-foreground-dark: #27282d;
+}
 
 @layer base {
   label {
@@ -8,13 +45,13 @@
   }
 
   body {
-    @apply w-[100%] relative font-sans m-0 bg-background dark:bg-background-dark text-font-light selection:bg-primary_a selection:text-font dark:text-font-dark selection:text-opacity-90 font-medium;
+    @apply w-[100%] relative font-sans m-0 bg-background dark:bg-background-dark text-font-light selection:bg-primary_a selection:text-font/90 dark:text-font-dark font-medium;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html {
-    @apply overflow-x-hidden m-0 p-0  scroll-smooth;
+    @apply overflow-x-hidden m-0 p-0 scroll-smooth;
   }
 }
 
@@ -29,7 +66,7 @@
 
   .base-corner-button {
     all: unset;
-    @apply rounded-lg border-solid border-[1px] border-opacity-30 border-font-light dark:border-font-dark w-fit cursor-pointer place-content-center grid p-1;
+    @apply rounded-lg border-solid border-[1px] border-font-light/30 dark:border-font-dark/30 w-fit cursor-pointer place-content-center grid p-1;
   }
 
   .base-button-outline {
@@ -43,17 +80,17 @@
 
   .base-button {
     all: unset;
-    @apply w-fit cursor-pointer px-2 py-3 rounded-xl bg-primary_c text-white-light dark:text-white-dark whitespace-nowrap text-ellipsis overflow-hidden border-solid border-[1px] border-opacity-80 border-font-light dark:border-font-dark text-center hover:bg-primary_a hover:border-opacity-20 font-semibold hover:text-font-light transition-colors;
+    @apply w-fit cursor-pointer px-2 py-3 rounded-xl bg-primary_c text-white-light dark:text-white-dark whitespace-nowrap text-ellipsis overflow-hidden border-solid border-[1px] border-font-light/80 dark:border-font-dark/80 text-center hover:bg-primary_a hover:border-font-light/20 dark:hover:border-font-dark/20 font-semibold hover:text-font-light transition-colors;
   }
 
   .inputs {
-    @apply w-[100%] max-w-[200px] mobile:max-w-[260px] sm:max-w-md md:max-w-lg h-fit py-[10px] px-[18px] leading-7 outline-none resize-y rounded-xl bg-background bg-opacity-70 border-solid border-[1px] border-opacity-50 border-font-light dark:border-font-dark text-font-light dark:text-font-dark focus:border-font-light focus:border-opacity-70 focus:transition-shadow focus:shadow-[0_0_20px_rgba(0,0,0,0.1)] placeholder:text-[0.9rem] disabled:bg-foreground-light dark:disabled:bg-foreground-dark disabled:placeholder:text-transparent disabled:border-none;
+    @apply w-[100%] max-w-[200px] mobile:max-w-[260px] sm:max-w-md md:max-w-lg h-fit py-[10px] px-[18px] leading-7 outline-none resize-y rounded-xl bg-background/70 border-solid border-[1px] border-font-light/50 dark:border-font-dark/50 text-font-light dark:text-font-dark focus:border-font-light/70 focus:transition-shadow focus:shadow-[0_0_20px_rgba(0,0,0,0.1)] placeholder:text-[0.9rem] disabled:bg-foreground-light dark:disabled:bg-foreground-dark disabled:placeholder:text-transparent disabled:border-none;
   }
 }
 
 @layer utilities {
   ::-webkit-scrollbar {
-    @apply w-[8px] bg-background bg-opacity-70 hover:transition-all hover:delay-200 hover:ease-in-out;
+    @apply w-[8px] bg-background/70 hover:transition-all hover:delay-200 hover:ease-in-out;
   }
 
   ::-webkit-scrollbar-thumb {

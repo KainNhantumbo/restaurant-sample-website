@@ -24,8 +24,8 @@
   },
   "keywords": [],
   "engines": {
-    "node": ">=18.17.0",
-    "npm": ">=9.6.7"
+    "node": ">=v26.14.0",
+    "npm": ">=11.21.3"
   },
   "license": "Apache License Version 2.0",
   "repository": "https://github.com/KainNhantumbo/restaurant-sample-website",
@@ -42,12 +42,14 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^4.11.0",
+    "react-redux": "^8.1.3",
     "react-router-dom": "^7.18.7",
     "react-spinners": "^0.13.8",
     "styled-components": "^5.3.10"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@types/styled-components": "^5.1.26",

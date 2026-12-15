@@ -47,7 +47,7 @@ export default function Footer() {
         </nav>
       </section>
 
-      <p className='w-[100%] pt-5 border-t-[1px] border-solid border-font-light dark:border-font-dark border-opacity-20 text-center'>
+      <p className='w-[100%] pt-5 border-t-[1px] border-solid border-font-light/20 dark:border-font-dark/20 text-center'>
         {metadata.copyright}
       </p>
     </footer>
